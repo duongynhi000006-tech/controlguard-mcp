@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "ControlGuard-MCP",
+  "version": "1.0.0",
+  "ecosystem": "ai-alignment-control",
+  "description": "Deterministic AI Control, Corrigibility, and Recursive Self-Improvement Invariant static verifier and OASIS SARIF 2.1.0 MCP server.",
+  "license": "MIT",
+  "homepage": "https://controlguard-mcp.pages.dev",
+  "repository": "https://github.com/duongynhi000006-tech/controlguard-mcp",
+  "endpoints": {
+    "mcp": "https://controlguard-mcp.pages.dev/mcp",
+    "health": "https://controlguard-mcp.pages.dev/health"
+  },
+  "protocol": {
+    "transport": "streamable-http-jsonrpc",
+    "jsonrpc": "2.0",
+    "mcpProtocolVersion": "2024-11-05"
+  },
+  "capabilities": {
+    "rulesCount": 16,
+    "ruleIds": [
+      "CG-01",
+      "CG-02",
+      "CG-03",
+      "CG-04",
+      "CG-05",
+      "CG-06",
+      "CG-07",
+      "CG-08",
+      "CG-09",
+      "CG-10",
+      "CG-11",
+      "CG-12",
+      "CG-13",
+      "CG-14",
+      "CG-15",
+      "CG-16"
+    ],
+    "sarifVersion": "2.1.0",
+    "tools": [
+      "audit_alignment_harness",
+      "list_control_rules",
+      "generate_sarif_report"
+    ]
+  },
+  "security": {
+    "stateless": true,
+    "outboundNetworkCalls": 0,
+    "telemetry": false,
+    "maxPayloadBytes": 65536,
+    "zeroNpmDependencies": true
+  }
+}

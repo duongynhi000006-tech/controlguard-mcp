@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ControlGuard-MCP — Deterministic AI Control &amp; Corrigibility Invariant Verifier</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #263348; --text: #edf2fa; --muted: #9aa9c4; --accent: #5eead4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .badge { display: inline-block; padding: 0.25rem 0.65rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
+    h1 { font-size: 2.1rem; margin: 0.8rem 0 0.5rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; }
+    .card h2 { margin: 0 0 0.45rem; font-size: 1rem; color: var(--accent); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    pre { background: #06090f; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; overflow-x: auto; font-size: 0.86rem; color: #ccfbf1; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">AI ALIGNMENT &amp; CONTROL VERIFICATION &bull; v1.0.0 &bull; MIT</span>
+    <h1>ControlGuard-MCP</h1>
+    <p class="lead">
+      Zero-dependency, deterministic static verifier, OASIS SARIF 2.1.0 emitter, and stateless Model Context Protocol (MCP) server for checking corrigibility, monitor-agent separation, anti-reward-hacking, and invariant preservation across autonomous and self-improving AI agent harnesses.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>16 Alignment Invariants</h2>
+        <p>Checks <code>CG-01</code> through <code>CG-16</code> covering reward/policy immutability, trusted-monitor decoupling, shutdown corrigibility, eval-awareness leakage, fail-closed monitors, and invariant-gated self-improvement loops.</p>
+      </div>
+      <div class="card">
+        <h2>Stateless &amp; Zero-Telemetry</h2>
+        <p>Executes deterministically with <code>0</code> outbound network calls, <code>0</code> third-party packages, string-aware comment stripping prior to analysis, and strict 64 KiB request ceilings.</p>
+      </div>
+      <div class="card">
+        <h2>SARIF 2.1.0 &amp; MCP Native</h2>
+        <p>Exposes <code>audit_alignment_harness</code>, <code>list_control_rules</code>, and <code>generate_sarif_report</code> over JSON-RPC 2.0 for reproducible CI and research evaluations.</p>
+      </div>
+    </div>
+
+    <h2>Live Endpoints</h2>
+    <table>
+      <thead>
+        <tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="/health"><code>/health</code></a></td><td><code>GET</code></td><td>Service status, alignment domain metadata, and 16-rule catalog</td></tr>
+        <tr><td><a href="/.well-known/mcp/server-card.json"><code>/.well-known/mcp/server-card.json</code></a></td><td><code>GET</code></td><td>Machine-readable MCP capability card</td></tr>
+        <tr><td><code>/mcp</code></td><td><code>POST</code></td><td>Stateless JSON-RPC 2.0 MCP server (<code>GET</code> returns HTTP 405)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quick MCP Request</h2>
+    <pre><code>curl -sS -X POST https://controlguard-mcp.pages.dev/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</code></pre>
+
+    <footer>
+      Source repository: <a href="https://github.com/duongynhi000006-tech/controlguard-mcp">github.com/duongynhi000006-tech/controlguard-mcp</a> &bull; License: MIT &bull; Strict no-script CSP active.
+    </footer>
+  </main>
+</body>
+</html>

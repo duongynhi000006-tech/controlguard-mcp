@@ -1,0 +1,33 @@
+{
+  "name": "controlguard-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic AI Control, Corrigibility, and Recursive Self-Improvement Invariant static verifier, OASIS SARIF 2.1.0 emitter, and stateless Cloudflare Pages MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Quang Huy <duongynhi000005@gmail.com>",
+  "homepage": "https://controlguard-mcp.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duongynhi000006-tech/controlguard-mcp"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "controlguard": "./scripts/controlguard_cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/test_controlguard_clean_public.mjs",
+    "self-test": "node scripts/controlguard_cli.mjs --self-test",
+    "verify-stage": "node scripts/controlguard_cli.mjs --verify-stage"
+  },
+  "keywords": [
+    "ai-alignment",
+    "ai-control",
+    "corrigibility",
+    "recursive-self-improvement",
+    "static-analysis",
+    "sarif",
+    "mcp"
+  ]
+}

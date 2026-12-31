@@ -1,0 +1,10 @@
+{
+  "tool": "ControlGuard-MCP",
+  "version": "1.0.0",
+  "ecosystem": "ai-alignment-control",
+  "rulesTotal": 16,
+  "vulnerableUniqueRules": 16,
+  "vulnerableScore": 0,
+  "hardenedFindings": 0,
+  "hardenedScore": 100
+}
